@@ -2,26 +2,73 @@ package com.calculadoraimc.imc;
 
 public class CalculadoraIMC {
 
-    public String calcularCondicao(double peso, double altura, char sexo) {
+    private double peso;
+    private double altura;
+    private String sexo;
+
+    public CalculadoraIMC(double peso, double altura, String sexo) {
+        setPeso(peso);
+        setAltura(altura);
+        setSexo(sexo);
+    }
+
+    public void setPeso(double peso) {
+        if (peso <= 0) {
+            throw new IllegalArgumentException("Peso inválido: Deve ser maior do que zero");
+        }
+        this.peso = peso;
+    }
+
+    public void setAltura(double altura) {
+        if (altura <= 0) {
+            throw new IllegalArgumentException("Altura inválida: Deve ser maior do que zero");
+        }
+        this.altura = altura;
+    }
+
+    public void setSexo(String sexo) {
+        if (sexo.equalsIgnoreCase("MASCULINO")) {
+            this.sexo = "masculino";
+        }
+        else if (sexo.equalsIgnoreCase("FEMININO")) {
+            this.sexo = "feminino";
+        }
+        else {
+            throw new IllegalArgumentException("Sexo inválido.");
+        }
+    }
+
+    public String calcularCondicao(double peso, double altura, String sexo) {
 
         double imc = peso / (altura * altura);
 
-        return switch (Character.toUpperCase(sexo)) { // 1
-            case 'F' -> { // 2
-                if (imc < 19.1) yield "Abaixo do peso"; // 5
-                if (imc < 25.8) yield "No peso normal"; // 6
-                if (imc < 27.3) yield "Marginalmente acima do peso"; // 7
-                if (imc < 32.3) yield "Acima do peso ideal"; // 8
-                yield "Obeso"; // 9
+        if (sexo.equalsIgnoreCase("masculino")) {
+            if (imc < 20.7) {
+                return "Abaixo do peso";
             }
-            case 'M' -> { // 3
-                if (imc < 20.7) yield "Abaixo do peso"; // 10
-                if (imc < 26.4) yield "No peso normal"; // 11
-                if (imc < 27.8) yield "Marginalmente acima do peso"; // 12
-                if (imc < 31.1) yield "Acima do peso ideal"; // 13
-                yield "Obeso"; // 14
+            if (imc < 26.4) {
+                return "No peso normal";
             }
-            default -> throw new IllegalArgumentException("Sexo inválido. Utilize 'M' ou 'F'."); // 4
-        };
+            if (imc < 27.8) {
+                return "Marginalmente acima do peso";
+            }
+            if (imc < 31.1) {
+                return "Acima do peso ideal";
+            }
+        } else if (sexo.equalsIgnoreCase("feminino")) {
+            if (imc < 19.1) {
+                return "Abaixo do peso";
+            }
+            if (imc < 25.8) {
+                return "No peso normal";
+            }
+            if (imc < 27.3) {
+                return "Marginalmente acima do peso";
+            }
+            if (imc < 32.3) {
+                return "Acima do peso ideal";
+            }
+        }
+        return "Obeso";
     }
 }
